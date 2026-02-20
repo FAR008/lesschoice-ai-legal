@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Account – LessChoice-AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --border: #1e2330;
+      --accent: #7eeabc;
+      --accent2: #3a8cff;
+      --danger: #ff5f6b;
+      --danger-soft: rgba(255,95,107,0.08);
+      --text: #e8eaf0;
+      --muted: #7a7f96;
+      --heading-font: 'DM Serif Display', serif;
+      --body-font: 'DM Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,95,107,0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(58,140,255,0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 60px 40px 40px;
+      border-bottom: 1px solid var(--border);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo-name {
+      font-family: var(--heading-font);
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--text) 50%, var(--danger));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    .warning-card {
+      background: var(--danger-soft);
+      border: 1px solid rgba(255,95,107,0.2);
+      border-left: 3px solid var(--danger);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .warning-card strong { color: var(--danger); }
+
+    section {
+      margin-bottom: 40px;
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: var(--heading-font);
+      font-size: 1.35rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    p { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    ul li {
+      font-size: 15px;
+      color: var(--muted);
+      padding-left: 20px;
+      position: relative;
+    }
+    ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    a {
+      color: var(--accent2);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    a:hover { border-bottom-color: var(--accent2); }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      flex-shrink: 0;
+      color: #0d0f14;
+    }
+    .step-text { font-size: 15px; color: var(--muted); padding-top: 4px; }
+    .step-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* CTA button */
+    .cta-section {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      margin-bottom: 40px;
+    }
+    .cta-section h2 { justify-content: center; }
+    .cta-section p { max-width: 420px; margin: 0 auto 28px; }
+    .btn-delete {
+      display: inline-block;
+      background: var(--danger);
+      color: #fff;
+      font-family: var(--body-font);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .btn-delete:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+      border-bottom: none;
+    }
+    .btn-note {
+      display: block;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(58,140,255,0.07), rgba(126,234,188,0.05));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      flex-wrap: wrap;
+    }
+    .contact-icon { font-size: 26px; }
+    .contact-info p { margin: 0; }
+    .contact-email { color: var(--accent) !important; font-size: 15px; font-weight: 500; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header, main { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🤖</div>
+    <span class="logo-name">LessChoice-AI</span>
+  </div>
+  <h1>Delete Your Account</h1>
+  <p class="meta">We're sorry to see you go.</p>
+</header>
+
+<main>
+
+  <div class="warning-card">
+    <strong>⚠️ Warning:</strong> Deleting your account is permanent and cannot be undone. All your data, preferences, and history will be removed within 30 days.
+  </div>
+
+  <section>
+    <h2>What Gets Deleted</h2>
+    <p>When your account is deleted, the following data will be permanently removed:</p>
+    <ul>
+      <li>Your email address and account credentials</li>
+      <li>All saved preferences and settings</li>
+      <li>Your usage history and activity data</li>
+      <li>Any content you have created within the app</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to Request Deletion</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Send an email</strong>
+          Email us at <a href="mailto:adiriou.diallo@gmail.com">adiriou.diallo@gmail.com</a> from the email address linked to your account.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Use subject line</strong>
+          Write <em>"Account Deletion Request – LessChoice-AI"</em> as the subject.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Confirm your identity</strong>
+          Include the email address registered with your account so we can locate it.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <strong>Wait for confirmation</strong>
+          We will confirm your request within <strong>3 business days</strong> and complete the deletion within <strong>30 days</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <h2>Ready to Delete?</h2>
+    <p>Click below to open your email app pre-filled with the deletion request.</p>
+    <a class="btn-delete"
+       href="mailto:adiriou.diallo@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20LessChoice-AI&body=Hello%2C%0A%0AI%20would%20like%20to%20permanently%20delete%20my%20LessChoice-AI%20account.%0A%0ARegistered%20email%3A%20%5Byour%20email%20here%5D%0A%0AThank%20you.">
+      Send Deletion Request
+    </a>
+    <span class="btn-note">This will open your default email app</span>
+  </div>
+
+  <section>
+    <h2>Need Help Instead?</h2>
+    <p>If you're experiencing an issue and would prefer help rather than deleting your account, we're happy to assist:</p>
+    <div class="contact-row">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-info">
+        <p class="contact-email"><a href="mailto:adiriou.diallo@gmail.com">adiriou.diallo@gmail.com</a></p>
+        <p>LessChoice-AI Support Team</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 LessChoice-AI · All rights reserved
+</footer>
+
+</body>
+</html>
